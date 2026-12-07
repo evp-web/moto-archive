@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MOTO ARCHIVE — Машины с историей. Истории без конца.</title>
+  <meta name="description" content="MOTO ARCHIVE — концептуальный европейский онлайн-шоурум классических и ретро-мотоциклов. Коллекция из трёх характеров: NORD 500, AUREL 650, VETTA 750.">
+  <meta name="theme-color" content="#252722">
+
+  <!-- FAVICON: монограмма MA (можно заменить на свой файл) -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23252722'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-size='26' letter-spacing='1' fill='%23F0EDE5' text-anchor='middle'%3EMA%3C/text%3E%3C/svg%3E">
+
+  <!-- ШРИФТЫ: локальные файлы в assets/fonts (Cormorant Garamond, Manrope, IBM Plex Mono) -->
+  <link rel="stylesheet" href="assets/fonts/fonts.css">
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- Помечаем, что JS включён: анимации появления активируются только с JS -->
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+
+<body>
+
+<!-- Зерно печатной бумаги поверх всей страницы -->
+<div class="grain" aria-hidden="true"></div>
+<!-- Индикатор прокрутки -->
+<div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+<a class="skip-link" href="#collection" data-i18n="a11y.skip">Перейти к коллекции</a>
+
+<!-- ============================================================
+     ШАПКА
+============================================================ -->
+<header class="header" id="header">
+  <div class="header__inner container">
+
+    <a class="logo" href="#hero" aria-label="MOTO ARCHIVE">
+      <span class="logo__name">MOTO&nbsp;ARCHIVE</span>
+      <span class="logo__micro mono" data-i18n="header.logoMicro">Европейский концепт-шоурум</span>
+    </a>
+
+    <nav class="nav" id="nav" aria-label="Основная навигация">
+      <a href="#collection" data-i18n="nav.collection">Коллекция</a>
+      <a href="#stories" data-i18n="nav.stories">История</a>
+      <a href="#philosophy" data-i18n="nav.philosophy">Философия</a>
+      <a href="#contact" data-i18n="nav.contact">Контакты</a>
+    </nav>
+
+    <div class="header__right">
+      <!-- Переключатель языка -->
+      <div class="lang" role="group" aria-label="Language / Язык">
+        <button type="button" class="lang__btn is-active" data-lang="ru" aria-pressed="true">RU</button>
+        <span class="lang__sep" aria-hidden="true">/</span>
+        <button type="button" class="lang__btn" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+
+      <!-- Кнопка мобильного меню -->
+      <button type="button" class="burger" id="burger" aria-label="Открыть меню" aria-expanded="false" aria-controls="menu">
+        <span class="burger__lines" aria-hidden="true"><i></i><i></i></span>
+        <span class="burger__word mono" aria-hidden="true" data-i18n="header.menu">Меню</span>
+      </button>
+    </div>
+
+  </div>
+</header>
+
+<!-- ============================================================
+     МОБИЛЬНОЕ МЕНЮ (оверлей)
+============================================================ -->
+<div class="menu" id="menu" aria-hidden="true">
+  <nav class="menu__nav container" aria-label="Мобильная навигация">
+    <a href="#collection"><span class="mono">01</span><span data-i18n="nav.collection">Коллекция</span></a>
+    <a href="#stories"><span class="mono">02</span><span data-i18n="nav.stories">История</span></a>
+    <a href="#philosophy"><span class="mono">03</span><span data-i18n="nav.philosophy">Философия</span></a>
+    <a href="#contact"><span class="mono">04</span><span data-i18n="nav.contact">Контакты</span></a>
+  </nav>
+  <div class="menu__foot container">
+    <p class="menu__slogan" data-i18n="footer.slogan">Машины с историей. Истории без конца.</p>
+    <div class="lang" role="group" aria-label="Language / Язык">
+      <button type="button" class="lang__btn is-active" data-lang="ru" aria-pressed="true">RU</button>
+      <span class="lang__sep" aria-hidden="true">/</span>
+      <button type="button" class="lang__btn" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+</div>
+
+<main>
+
+  <!-- ============================================================
+       HERO — ПЕРВЫЙ ЭКРАН
+       Фото: assets/img/hero.jpg (замените файл, чтобы обновить кадр)
+  ============================================================ -->
+  <section class="hero" id="hero" aria-label="MOTO ARCHIVE">
+
+    <div class="hero__media">
+      <img src="assets/img/hero.jpg"
+           srcset="assets/img/hero-1200.jpg 1200w, assets/img/hero.jpg 2000w"
+           sizes="100vw" width="2000" height="1125"
+           fetchpriority="high" decoding="async"
+           alt="Классические мотоциклы в тёплом свете европейского вечера"
+           data-i18n-alt="hero.imgAlt">
+    </div>
+    <div class="hero__scrim" aria-hidden="true"></div>
+
+    <!-- Печатные метки приводки по углам -->
+    <div class="hero__marks" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+
+    <div class="hero__content container">
+      <p class="hero__kicker mono reveal-hero">Curated motorcycle collection&nbsp;&nbsp;/&nbsp;&nbsp;Est. concept</p>
+      <p class="hero__brand reveal-hero">MOTO ARCHIVE</p>
+      <h1 class="hero__title reveal-hero" data-i18n-html="hero.title">Машины с историей.<br><em>Истории без конца.</em></h1>
+      <p class="hero__sub reveal-hero" data-i18n="hero.sub">Коллекция классических мотоциклов, объединённых характером, дизайном и духом европейской мотоциклетной культуры.</p>
+      <div class="hero__actions reveal-hero">
+        <a class="btn btn--light" href="#collection" data-i18n="hero.cta">Открыть коллекцию</a>
+      </div>
+    </div>
+
+    <p class="hero__side mono" aria-hidden="true">European heritage · Three machines · One culture</p>
+
+    <div class="hero__scroll" aria-hidden="true">
+      <span class="mono">Scroll</span>
+      <span class="hero__scroll-line"></span>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       01 — КОЛЛЕКЦИЯ
+  ============================================================ -->
+  <section class="collection section" id="collection" aria-labelledby="collection-title">
+    <div class="container">
+
+      <div class="section-head">
+        <div>
+          <p class="kicker reveal"><span class="mono">01</span><span class="kicker__line" aria-hidden="true"></span><span class="mono" data-i18n="collection.kicker">Коллекция — Collection</span></p>
+          <h2 class="display display--xl reveal" id="collection-title" data-i18n="collection.title">Коллекция</h2>
+        </div>
+        <div class="section-head__aside reveal">
+          <p class="section-head__sub" data-i18n-html="collection.sub"><em>Три характера. Три истории. Одна культура.</em></p>
+          <p class="mono section-head__meta">N° 001—003 · European motorcycle culture</p>
+        </div>
+      </div>
+
+      <!-- ——— МОДЕЛЬ 01 · NORD 500 ——— -->
+      <article class="model reveal" id="model-nord">
+        <div class="model__media">
+          <span class="model__ghost" aria-hidden="true">01</span>
+          <div class="frame frame--offset">
+            <img src="assets/img/nord-500.jpg" width="1600" height="1600" loading="lazy" decoding="async"
+                 alt="NORD 500 — европейский скрэмблер с песочным баком" data-i18n-alt="nord.imgAlt">
+          </div>
+        </div>
+        <div class="model__info">
+          <p class="mono model__no"><span data-i18n="collection.modelNo">Модель</span> N° 01</p>
+          <h3 class="model__name">NORD 500</h3>
+          <p class="model__sub-en">The Northern Explorer</p>
+          <p class="mono model__type" data-i18n="nord.type">Европейский scrambler · 1980-е</p>
+          <p class="model__desc" data-i18n="nord.desc">Универсальный мотоцикл с песочным баком, чёрной рамой, спицованными колёсами и высоким рулём.</p>
+          <p class="model__char"><span class="mono" data-i18n="collection.charLabel">Характер</span><em data-i18n="nord.char">Свобода, путешествия, независимость.</em></p>
+          <a class="link-arrow" href="#story-nord">
+            <span data-i18n="collection.storyBtn">История модели</span>
+            <svg width="34" height="8" viewBox="0 0 34 8" fill="none" aria-hidden="true"><path d="M0 4h32M28.5 1L32 4l-3.5 3" stroke="currentColor" stroke-width="1"/></svg>
+          </a>
+        </div>
+      </article>
+
+      <!-- ——— МОДЕЛЬ 02 · AUREL 650 ——— -->
+      <article class="model reveal" id="model-aurel">
+        <div class="model__media">
+          <span class="model__ghost" aria-hidden="true">02</span>
+          <div class="frame frame--offset">
+            <img src="assets/img/aurel-650.jpg" width="1600" height="1600" loading="lazy" decoding="async"
+                 alt="AUREL 650 — британская классика с тёмно-зелёным баком" data-i18n-alt="aurel.imgAlt">
+          </div>
+        </div>
+        <div class="model__info">
+          <p class="mono model__no"><span data-i18n="collection.modelNo">Модель</span> N° 02</p>
+          <h3 class="model__name">AUREL 650</h3>
+          <p class="model__sub-en">The British Heritage</p>
+          <p class="mono model__type" data-i18n="aurel.type">Британская классика · 1950-е</p>
+          <p class="model__desc" data-i18n="aurel.desc">Элегантный дорожный мотоцикл с тёмно-зелёным баком, хромированными деталями, круглой фарой и коричневым кожаным сиденьем.</p>
+          <p class="model__char"><span class="mono" data-i18n="collection.charLabel">Характер</span><em data-i18n="aurel.char">Сдержанность, традиции, аристократичность.</em></p>
+          <a class="link-arrow" href="#story-aurel">
+            <span data-i18n="collection.storyBtn">История модели</span>
+            <svg width="34" height="8" viewBox="0 0 34 8" fill="none" aria-hidden="true"><path d="M0 4h32M28.5 1L32 4l-3.5 3" stroke="currentColor" stroke-width="1"/></svg>
+          </a>
+        </div>
+      </article>
+
+      <!-- ——— МОДЕЛЬ 03 · VETTA 750 ——— -->
+      <article class="model reveal" id="model-vetta">
+        <div class="model__media">
+          <span class="model__ghost" aria-hidden="true">03</span>
+          <div class="frame frame--offset">
+            <img src="assets/img/vetta-750.jpg" width="1600" height="1600" loading="lazy" decoding="async"
+                 alt="VETTA 750 — итальянский café racer с бордовым баком" data-i18n-alt="vetta.imgAlt">
+          </div>
+        </div>
+        <div class="model__info">
+          <p class="mono model__no"><span data-i18n="collection.modelNo">Модель</span> N° 03</p>
+          <h3 class="model__name">VETTA 750</h3>
+          <p class="model__sub-en">The Italian Spirit</p>
+          <p class="mono model__type" data-i18n="vetta.type">Итальянская классика · 1970-е</p>
+          <p class="model__desc" data-i18n="vetta.desc">Спортивный café racer с бордовым баком, низким рулём, открытым двигателем и лаконичным силуэтом.</p>
+          <p class="model__char"><span class="mono" data-i18n="collection.charLabel">Характер</span><em data-i18n="vetta.char">Скорость, стиль, индивидуальность.</em></p>
+          <a class="link-arrow" href="#story-vetta">
+            <span data-i18n="collection.storyBtn">История модели</span>
+            <svg width="34" height="8" viewBox="0 0 34 8" fill="none" aria-hidden="true"><path d="M0 4h32M28.5 1L32 4l-3.5 3" stroke="currentColor" stroke-width="1"/></svg>
+          </a>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ============================================================
+       02 — ИСТОРИИ МОДЕЛЕЙ: редакционные коллажи из деталей
+  ============================================================ -->
+  <section class="stories section" id="stories" aria-labelledby="stories-title">
+    <div class="container">
+
+      <div class="section-head">
+        <div>
+          <p class="kicker reveal"><span class="mono">02</span><span class="kicker__line" aria-hidden="true"></span><span class="mono" data-i18n="stories.kicker">Истории моделей — Model stories</span></p>
+          <h2 class="display display--xl reveal" id="stories-title" data-i18n="stories.title">Истории моделей</h2>
+        </div>
+        <div class="section-head__aside reveal">
+          <p class="section-head__sub" data-i18n-html="stories.sub"><em>Каждая машина хранит свою дорогу. Мы лишь записываем её со слов металла, кожи и краски.</em></p>
+        </div>
+      </div>
+
+      <!-- ——— ИСТОРИЯ 01 · NORD 500 ——— -->
+      <article class="story reveal" id="story-nord">
+        <figure class="story__media">
+          <!-- Два кадра из одного оригинального фото: общий крупный план и деталь двигателя. -->
+          <div class="story__collage">
+            <div class="story__main frame">
+              <img src="assets/img/nord-story-main.jpg" width="849" height="565" loading="lazy" decoding="async"
+                   alt="Фара, руль и песочный бак NORD 500 крупным планом" data-i18n-alt="story.nord.imgAlt">
+            </div>
+            <div class="story__detail frame">
+              <img src="assets/img/nord-story-detail.jpg" width="575" height="573" loading="lazy" decoding="async"
+                   alt="Двигатель NORD 500 крупным планом" data-i18n-alt="story.nord.detailAlt">
+            </div>
+          </div>
+          <figcaption class="mono story__cap" data-i18n="story.nord.cap">MODEL 01 — SCRAMBLER · 1980-Е</figcaption>
+        </figure>
+        <div class="story__body">
+          <div class="story__intro">
+            <p class="mono story__no"><span data-i18n="stories.storyNo">История</span> N° 01 — NORD 500</p>
+            <h3 class="story__name">NORD<br>500 <em>The Northern Explorer</em></h3>
+            <p class="story__char mono"><span data-i18n="collection.charLabel">Характер</span> — <em data-i18n="story.nord.char">свобода · путешествия · независимость</em></p>
+          </div>
+          <div class="story__copy">
+            <p data-i18n="story.nord.p1">NORD 500 создан для дорог, которые заканчиваются — и продолжаются грунтовкой. Высокий руль, спицованные колёса и собранная, «дорожная» геометрия складываются в мотоцикл, который не спорит с маршрутом, а принимает его целиком.</p>
+            <p data-i18n="story.nord.p2">Песочный бак стал его подписью: тёплый, спокойный оттенок, который красиво стареет вместе с владельцем. Чёрная рама держит форму строго и без единой лишней детали — так выглядят машины, собранные для дела, а не для витрины.</p>
+            <div class="story__features">
+              <p class="mono story__features-title" data-i18n="stories.featLabel">Дизайнерские особенности</p>
+              <ul>
+                <li><span class="mono">01</span><span data-i18n="story.nord.f1">Песочный бак — фирменный оттенок коллекции</span></li>
+                <li><span class="mono">02</span><span data-i18n="story.nord.f2">Чёрная рама без декоративных излишеств</span></li>
+                <li><span class="mono">03</span><span data-i18n="story.nord.f3">Спицованные колёса и высокий руль</span></li>
+                <li><span class="mono">04</span><span data-i18n="story.nord.f4">Прямая, открытая посадка для долгих дорог</span></li>
+              </ul>
+            </div>
+            <button type="button" class="btn btn--dark request-btn" data-model="nord" data-i18n="stories.requestBtn">Запросить информацию</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- ——— ИСТОРИЯ 02 · AUREL 650 ——— -->
+      <article class="story reveal" id="story-aurel">
+        <figure class="story__media">
+          <div class="story__collage">
+            <div class="story__main frame">
+              <img src="assets/img/aurel-story-main.jpg" width="970" height="647" loading="lazy" decoding="async"
+                   alt="Фара, руль и тёмно-зелёный бак AUREL 650 крупным планом" data-i18n-alt="story.aurel.imgAlt">
+            </div>
+            <div class="story__detail frame">
+              <img src="assets/img/aurel-story-detail.jpg" width="575" height="575" loading="lazy" decoding="async"
+                   alt="Двигатель и хромированные детали AUREL 650 крупным планом" data-i18n-alt="story.aurel.detailAlt">
+            </div>
+          </div>
+          <figcaption class="mono story__cap" data-i18n="story.aurel.cap">MODEL 02 — BRITISH CLASSIC · 1950-Е</figcaption>
+        </figure>
+        <div class="story__body">
+          <div class="story__intro">
+            <p class="mono story__no"><span data-i18n="stories.storyNo">История</span> N° 02 — AUREL 650</p>
+            <h3 class="story__name">AUREL 650 <em>The British Heritage</em></h3>
+            <p class="story__char mono"><span data-i18n="collection.charLabel">Характер</span> — <em data-i18n="story.aurel.char">сдержанность · традиции · аристократичность</em></p>
+          </div>
+          <div class="story__copy">
+            <p data-i18n="story.aurel.p1">AUREL 650 — мотоцикл другой эпохи: времени, когда техника обязана была быть красивой. Тёмно-зелёный бак, хром, круглая фара и коричневое кожаное сиденье — британская школа в самой сдержанной своей форме.</p>
+            <p data-i18n="story.aurel.p2">Он не торопится и ничего не доказывает. Он просто едет — ровно, тихо, с достоинством, как вещь, которой пользуются десятилетиями и бережно передают дальше.</p>
+            <div class="story__features">
+              <p class="mono story__features-title" data-i18n="stories.featLabel">Дизайнерские особенности</p>
+              <ul>
+                <li><span class="mono">01</span><span data-i18n="story.aurel.f1">Глубокий тёмно-зелёный бак с хромированными акцентами</span></li>
+                <li><span class="mono">02</span><span data-i18n="story.aurel.f2">Круглая фара — классический силуэт передней части</span></li>
+                <li><span class="mono">03</span><span data-i18n="story.aurel.f3">Коричневое кожаное сиденье тёплого оттенка</span></li>
+                <li><span class="mono">04</span><span data-i18n="story.aurel.f4">Выверенные пропорции дорожной классики</span></li>
+              </ul>
+            </div>
+            <button type="button" class="btn btn--dark request-btn" data-model="aurel" data-i18n="stories.requestBtn">Запросить информацию</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- ——— ИСТОРИЯ 03 · VETTA 750 ——— -->
+      <article class="story reveal" id="story-vetta">
+        <figure class="story__media">
+          <div class="story__collage">
+            <div class="story__main frame">
+              <img src="assets/img/vetta-story-main.jpg" width="1010" height="673" loading="lazy" decoding="async"
+                   alt="Фара, руль и бордовый бак VETTA 750 крупным планом" data-i18n-alt="story.vetta.imgAlt">
+            </div>
+            <div class="story__detail frame">
+              <img src="assets/img/vetta-story-detail.jpg" width="575" height="575" loading="lazy" decoding="async"
+                   alt="Открытый двигатель VETTA 750 крупным планом" data-i18n-alt="story.vetta.detailAlt">
+            </div>
+          </div>
+          <figcaption class="mono story__cap" data-i18n="story.vetta.cap">MODEL 03 — CAFÉ RACER · 1970-Е</figcaption>
+        </figure>
+        <div class="story__body">
+          <div class="story__intro">
+            <p class="mono story__no"><span data-i18n="stories.storyNo">История</span> N° 03 — VETTA 750</p>
+            <h3 class="story__name">VETTA 750 <em>The Italian Spirit</em></h3>
+            <p class="story__char mono"><span data-i18n="collection.charLabel">Характер</span> — <em data-i18n="story.vetta.char">скорость · стиль · индивидуальность</em></p>
+          </div>
+          <div class="story__copy">
+            <p data-i18n="story.vetta.p1">VETTA 750 — итальянский характер: низкий руль, собранный силуэт, открытый двигатель и линия, которая кажется быстрой даже на подставке. Это café racer в чистом виде — мотоцикл коротких вечеров и длинных проспектов.</p>
+            <p data-i18n="story.vetta.p2">Бордовый бак — его голос. Цвет, в котором есть и скорость, и старая элегантность: не кричащий, а глубокий, как лак на музыкальном инструменте.</p>
+            <div class="story__features">
+              <p class="mono story__features-title" data-i18n="stories.featLabel">Дизайнерские особенности</p>
+              <ul>
+                <li><span class="mono">01</span><span data-i18n="story.vetta.f1">Бордовый бак — акцент всего силуэта</span></li>
+                <li><span class="mono">02</span><span data-i18n="story.vetta.f2">Низкий руль и сжатая, спортивная посадка</span></li>
+                <li><span class="mono">03</span><span data-i18n="story.vetta.f3">Открытый двигатель как часть эстетики</span></li>
+                <li><span class="mono">04</span><span data-i18n="story.vetta.f4">Лаконичный хвост без лишних деталей</span></li>
+              </ul>
+            </div>
+            <button type="button" class="btn btn--dark request-btn" data-model="vetta" data-i18n="stories.requestBtn">Запросить информацию</button>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ============================================================
+       03 — ФИЛОСОФИЯ
+  ============================================================ -->
+  <section class="philosophy section" id="philosophy" aria-labelledby="philosophy-title">
+    <div class="container">
+
+      <div class="section-head">
+        <div>
+          <p class="kicker reveal"><span class="mono">03</span><span class="kicker__line" aria-hidden="true"></span><span class="mono" data-i18n="philosophy.kicker">Философия — Philosophy</span></p>
+          <h2 class="display display--xl reveal" id="philosophy-title" data-i18n="philosophy.title">Больше, чем машина.</h2>
+        </div>
+        <div class="section-head__aside reveal">
+          <p class="section-head__sub" data-i18n-html="philosophy.sub"><em>Три принципа, по которым собрана эта коллекция.</em></p>
+        </div>
+      </div>
+
+      <div class="principles">
+
+        <div class="principle reveal">
+          <span class="mono principle__no">01</span>
+          <h3 class="principle__key">Character</h3>
+          <p class="principle__text">
+            <span class="principle__statement" data-i18n="philosophy.p1.statement">Характер важнее цифр.</span>
+            <span class="principle__note" data-i18n="philosophy.p1.note">Цифры забываются — характер узнаётся с первого взгляда и остаётся с вами.</span>
+          </p>
+          <div class="principle__thumb" aria-hidden="true">
+            <img src="assets/img/nord-500-thumb.jpg" width="640" height="640" loading="lazy" decoding="async" alt="">
+          </div>
+        </div>
+
+        <div class="principle reveal">
+          <span class="mono principle__no">02</span>
+          <h3 class="principle__key">Heritage</h3>
+          <p class="principle__text">
+            <span class="principle__statement" data-i18n="philosophy.p2.statement">Уважение к классической мотоциклетной культуре.</span>
+            <span class="principle__note" data-i18n="philosophy.p2.note">Каждая машина — страница большой европейской истории дорог, которую стоит перелистывать медленно.</span>
+          </p>
+          <div class="principle__thumb" aria-hidden="true">
+            <img src="assets/img/aurel-650-thumb.jpg" width="640" height="640" loading="lazy" decoding="async" alt="">
+          </div>
+        </div>
+
+        <div class="principle reveal">
+          <span class="mono principle__no">03</span>
+          <h3 class="principle__key">Design</h3>
+          <p class="principle__text">
+            <span class="principle__statement" data-i18n="philosophy.p3.statement">Красота в пропорциях, материалах и деталях.</span>
+            <span class="principle__note" data-i18n="philosophy.p3.note">Честная форма: металл, кожа, краска — и ничего случайного.</span>
+          </p>
+          <div class="principle__thumb" aria-hidden="true">
+            <img src="assets/img/vetta-750-thumb.jpg" width="640" height="640" loading="lazy" decoding="async" alt="">
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       04 — КОНТАКТЫ (тёмный раздел + демонстрационная форма)
+  ============================================================ -->
+  <section class="contact section" id="contact" aria-labelledby="contact-title">
+    <div class="container contact__grid">
+
+      <div class="contact__intro">
+        <p class="kicker reveal"><span class="mono">04</span><span class="kicker__line" aria-hidden="true"></span><span class="mono" data-i18n="contact.kicker">Контакты — Contact</span></p>
+        <h2 class="display reveal" id="contact-title" data-i18n-html="contact.title">Ваша следующая история начинается <em>здесь</em>.</h2>
+        <p class="contact__lead reveal" data-i18n="contact.lead">Расскажите, какой мотоцикл вас заинтересовал, и узнайте больше о характере каждой машины.</p>
+
+        <div class="contact__channels reveal">
+          <!-- TELEGRAM: замените href="#" на реальную ссылку вида https://t.me/username -->
+          <a class="btn btn--light btn--telegram" id="telegramBtn" href="#" target="_blank" rel="noopener" data-placeholder-link>
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21.5 3.5 2.8 10.9c-.7.3-.7 1.3.1 1.5l4.6 1.5 1.8 5.6c.2.7 1.1.9 1.6.3l2.6-2.9 4.6 3.4c.6.4 1.4.1 1.6-.6l3-14.8c.1-.8-.6-1.4-1.2-1.4Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="m7.5 13.9 12-9.4-9.2 10.6-.4 4.1" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+            <span data-i18n="contact.telegram">Написать в Telegram</span>
+          </a>
+          <p class="mono contact__note" data-i18n="contact.channelsNote">Telegram — связь с проектом</p>
+        </div>
+      </div>
+
+      <div class="contact__form-wrap reveal">
+        <p class="mono contact__form-title" data-i18n="contact.formTitle">Форма запроса — Request form</p>
+
+        <form class="form" id="requestForm" novalidate>
+          <div class="form__row">
+            <div class="form__field">
+              <label class="mono" for="f-name" data-i18n="contact.nameLabel">Имя</label>
+              <input id="f-name" name="name" type="text" required autocomplete="name"
+                     placeholder="Как к вам обращаться?" data-i18n-ph="contact.namePh">
+            </div>
+            <div class="form__field">
+              <label class="mono" for="f-contact" data-i18n="contact.wayLabel">Контакт для обратной связи</label>
+              <input id="f-contact" name="contact" type="text" required autocomplete="email"
+                     placeholder="E-mail, Telegram или телефон" data-i18n-ph="contact.wayPh">
+            </div>
+          </div>
+
+          <div class="form__field">
+            <label class="mono" for="f-model" data-i18n="contact.modelLabel">Интересующая модель</label>
+            <div class="select">
+              <select id="f-model" name="model">
+                <option value="" selected data-i18n="contact.modelPh">Выберите модель</option>
+                <option value="nord">NORD 500 — The Northern Explorer</option>
+                <option value="aurel">AUREL 650 — The British Heritage</option>
+                <option value="vetta">VETTA 750 — The Italian Spirit</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form__field">
+            <label class="mono" for="f-message" data-i18n="contact.msgLabel">Сообщение</label>
+            <textarea id="f-message" name="message" rows="3" required
+                      placeholder="Расскажите, что вас интересует…" data-i18n-ph="contact.msgPh"></textarea>
+          </div>
+
+          <div class="form__actions">
+            <button class="btn btn--solid" type="submit" data-i18n="contact.submit">Отправить запрос</button>
+            <p class="mono form__demo" data-i18n="contact.demoNote">Демонстрационная форма · данные никуда не передаются</p>
+          </div>
+        </form>
+
+        <!-- Подтверждение (показывается вместо формы после отправки) -->
+        <div class="form-done" id="formDone" hidden>
+          <p class="form-done__mark" aria-hidden="true">
+            <svg width="34" height="34" viewBox="0 0 34 34" fill="none"><circle cx="17" cy="17" r="16.2" stroke="currentColor" stroke-width="1"/><path d="M17 15v8m0-12v1" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+          </p>
+          <h3 class="form-done__title" id="formDoneTitle" data-i18n="contact.okTitle">Сообщение не отправлено.</h3>
+          <p class="form-done__text" id="formDoneText" data-i18n="contact.okText">Это демонстрационная форма. Данные никуда не переданы, и связаться с вами по этой форме невозможно.</p>
+          <button type="button" class="btn btn--light" id="formReset" data-i18n="contact.okAgain">Заполнить ещё раз</button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+<!-- ============================================================
+     ПОДВАЛ
+============================================================ -->
+<footer class="footer" id="footer">
+  <div class="container">
+
+    <div class="footer__top">
+      <div class="footer__brand">
+        <p class="footer__logo">MOTO ARCHIVE</p>
+        <p class="footer__slogan" data-i18n="footer.slogan">Машины с историей. Истории без конца.</p>
+        <p class="mono footer__micro">Collection N° 001—003 · Est. concept</p>
+      </div>
+
+      <nav class="footer__col" aria-label="Разделы">
+        <p class="mono footer__col-title" data-i18n="footer.navTitle">Разделы</p>
+        <a href="#collection" data-i18n="nav.collection">Коллекция</a>
+        <a href="#stories" data-i18n="nav.stories">История</a>
+        <a href="#philosophy" data-i18n="nav.philosophy">Философия</a>
+        <a href="#contact" data-i18n="nav.contact">Контакты</a>
+      </nav>
+
+      <div class="footer__col">
+        <p class="mono footer__col-title" data-i18n="footer.socialTitle">Социальные сети</p>
+        <!-- ЗАМЕНИТЕ href="#" НА РЕАЛЬНЫЕ АДРЕСА АККАУНТОВ (см. README) -->
+        <a href="#" target="_blank" rel="noopener" data-placeholder-link>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21.5 3.5 2.8 10.9c-.7.3-.7 1.3.1 1.5l4.6 1.5 1.8 5.6c.2.7 1.1.9 1.6.3l2.6-2.9 4.6 3.4c.6.4 1.4.1 1.6-.6l3-14.8c.1-.8-.6-1.4-1.2-1.4Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="m7.5 13.9 12-9.4-9.2 10.6-.4 4.1" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+          Telegram
+        </a>
+        <a href="#" target="_blank" rel="noopener" data-placeholder-link>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5" stroke="currentColor" stroke-width="1.4"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.4"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor"/></svg>
+          Instagram
+        </a>
+        <a href="#" target="_blank" rel="noopener" data-placeholder-link>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4" stroke="currentColor" stroke-width="1.4"/><path d="m10.2 9.3 4.8 2.7-4.8 2.7V9.3Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+          YouTube
+        </a>
+        <a href="#" target="_blank" rel="noopener" data-placeholder-link>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="4" stroke="currentColor" stroke-width="1.4"/><text x="12" y="15.2" text-anchor="middle" font-family="'IBM Plex Mono',monospace" font-size="7.4" font-weight="600" fill="currentColor">VK</text></svg>
+          VK
+        </a>
+      </div>
+    </div>
+
+    <div class="footer__bottom">
+      <p class="mono">© <span id="year">2025</span> MOTO ARCHIVE</p>
+      <p class="mono" data-i18n="footer.fiction">Концептуальный проект. Все модели мотоциклов вымышлены.</p>
+      <a class="mono footer__top-link" href="#hero">
+        <span data-i18n="footer.top">Наверх</span>
+        <svg width="8" height="26" viewBox="0 0 8 26" fill="none" aria-hidden="true"><path d="M4 26V2M1 5l3-3 3 3" stroke="currentColor" stroke-width="1"/></svg>
+      </a>
+    </div>
+
+  </div>
+</footer>
+
+<!-- Небольшое уведомление (для кнопок-заглушек и подсказок) -->
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
